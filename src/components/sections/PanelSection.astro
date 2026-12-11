@@ -1,0 +1,22 @@
+---
+// Rounded light-gradient panel with a light particle field. Put any content in the default slot.
+import Heading from "../ui/Heading.astro";
+import ParticleField from "../ui/ParticleField.astro";
+interface Props { title?: string; lead?: string }
+const { title, lead } = Astro.props;
+---
+<section class="px-3 sm:px-4">
+  <div class="relative overflow-hidden rounded-[28px] bg-linear-to-b from-white to-[#CBDAE3]">
+    <ParticleField ground="light" density={1 / 150} max={7500} min={4000}
+      class="absolute inset-x-0 bottom-0 top-[340px] hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_20%)] lg:block" />
+    <div class="relative mx-auto w-full max-w-7xl px-6 py-24">
+      {title && (
+        <div class="reveal text-center">
+          <Heading as="h2" class="text-4xl font-light tracking-[-0.025em] sm:text-5xl">{title}</Heading>
+          {lead && <Heading as="p" class="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-ink-soft">{lead}</Heading>}
+        </div>
+      )}
+      <div class="reveal reveal-stagger mt-14"><slot /></div>
+    </div>
+  </div>
+</section>

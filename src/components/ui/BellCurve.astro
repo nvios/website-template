@@ -1,0 +1,10 @@
+---
+// Decorative gaussian curve (signature line graphic).
+interface Props { stroke?: string; class?: string }
+const { stroke = "rgba(16,23,36,0.08)", class: extra = "" } = Astro.props;
+const fn = (x: number) => 590 - 430 * Math.exp(-(((x - 720) / 250) ** 2) / 2);
+const d = "M" + Array.from({ length: 97 }, (_, i) => { const x = (1440 * i) / 96; return `${x.toFixed(1)},${fn(x).toFixed(1)}`; }).join(" L");
+---
+<svg aria-hidden="true" class={`pointer-events-none ${extra}`} fill="none" preserveAspectRatio="none" viewBox="0 0 1440 640">
+  <path d={d} stroke={stroke} stroke-width="1.5" />
+</svg>

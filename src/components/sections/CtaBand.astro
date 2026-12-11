@@ -1,0 +1,19 @@
+---
+// Closing call-to-action on a dark particle background (sits above the footer).
+import Button from "../ui/Button.astro";
+import Heading from "../ui/Heading.astro";
+import ParticleField from "../ui/ParticleField.astro";
+interface Props { title: string; text?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } }
+const { title, text, primary, secondary } = Astro.props;
+---
+<div class="relative flex min-h-[calc(100svh-var(--footer-h,0px))] flex-col justify-center overflow-hidden bg-deep" data-nav-dark="true">
+  <ParticleField density={1 / 150} max={7500} min={4000} class="absolute inset-0" />
+  <div class="reveal relative mx-auto flex w-full max-w-6xl flex-col items-center px-6 py-28 text-center sm:px-8">
+    <Heading as="h2" class="max-w-2xl text-[40px] font-light leading-[1.08] tracking-[-0.025em] text-white sm:text-6xl">{title}</Heading>
+    {text && <p class="mt-6 max-w-md text-[15px] leading-relaxed tracking-[0.01em] text-white/75">{text}</p>}
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      {primary && <Button href={primary.href} variant="light" arrow>{primary.label}</Button>}
+      {secondary && <Button href={secondary.href} variant="ghost-light">{secondary.label}</Button>}
+    </div>
+  </div>
+</div>

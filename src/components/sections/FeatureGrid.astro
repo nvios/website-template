@@ -1,0 +1,25 @@
+---
+// Centered heading + responsive grid of media cards (1 / 2 / 4 columns).
+import Heading from "../ui/Heading.astro";
+interface Props { title: string; lead?: string; items: { title: string; text: string; image?: string }[]; id?: string }
+const { title, lead, items, id } = Astro.props;
+---
+<section id={id} class="bg-white">
+  <div class="mx-auto w-full max-w-7xl px-6 py-24">
+    <div class="reveal text-center">
+      <Heading as="h2" class="text-4xl font-light tracking-[-0.025em] sm:text-5xl">{title}</Heading>
+      {lead && <Heading as="p" class="mx-auto mt-5 max-w-md text-[15px] leading-relaxed text-ink-soft">{lead}</Heading>}
+    </div>
+    <div class="reveal reveal-stagger mt-14 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+      {items.map((it) => (
+        <div>
+          <div class="aspect-square overflow-hidden rounded-[24px] bg-surface">
+            <img alt="" class="h-full w-full object-cover" width="1400" height="1400" src={it.image ?? "/placeholder.svg"} loading="lazy" />
+          </div>
+          <h3 class="mt-5 text-[16px] font-medium tracking-[-0.01em]">{it.title}</h3>
+          <p class="mt-1.5 text-[14px] leading-relaxed text-ink-soft">{it.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

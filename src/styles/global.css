@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* ============================================================
+   1. DESIGN TOKENS  (edit here to re-skin the whole template)
+   ============================================================ */
+@theme {
+  /* Typography */
+  --font-sans: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --font-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+
+  /* Colour */
+  --color-surface: #f3f8ff;          /* soft page / card background */
+  --color-ink: #282828;            /* primary text */
+  --color-ink-soft: #545454;       /* secondary text */
+  --color-eyebrow: #6B6B6B;        /* mono labels */
+  --color-hairline: #D5D5D5;       /* dividers */
+  --color-accent: #003BDE;           /* brand accent (buttons, focus) */
+  --color-accent-pressed: #002FCA;
+  --color-accent-tint: #EEF5FF;
+  --color-navy: #12253d;             /* dark panels */
+  --color-deep: #072b45;             /* darkest band / footer */
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 0.9s ease-out both;
+  --animate-fade: fade 0.8s ease-out both;
+  --animate-drop: drop 0.25s ease-out;
+  --animate-hero-zoom: hero-zoom 2.4s var(--ease-out-soft) both;
+
+  @keyframes rise { 0% { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { 0% { opacity: 0; } to { opacity: 1; } }
+  @keyframes drop { 0% { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+  @keyframes hero-zoom { 0% { transform: scale(1.045); } to { transform: scale(1); } }
+}
+
+/* ============================================================
+   2. FONTS
+   ============================================================ */
+@font-face { font-family: "SF Pro Rounded"; src: url(/fonts/rounded-300.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "SF Pro Rounded"; src: url(/fonts/rounded-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "SF Pro Rounded"; src: url(/fonts/rounded-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "SF Pro Rounded"; src: url(/fonts/rounded-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "FEMORALIS"; src: url(/fonts/femoralis-regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+
+/* ============================================================
+   3. BASE
+   ============================================================ */
+@layer base {
+  html { scroll-behavior: smooth; scrollbar-gutter: stable; color-scheme: light; background: #fff; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); }
+  h1.font-light, h2.font-light, h3.font-light { font-weight: 400; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+}
+
+/* ============================================================
+   4. MOTION PRIMITIVES  (driven by scripts/reveal.js)
+   ============================================================ */
+/* Block reveal: add class="reveal"; add "reveal-stagger" to stagger children. */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft); }
+.reveal.is-visible { opacity: 1; transform: none; }
+.reveal.reveal-stagger { opacity: 1; transform: none; }
+.reveal-stagger > * { opacity: 0; transform: translateY(26px); transition: opacity 0.7s var(--ease-out-soft), transform 0.7s var(--ease-out-soft); }
+.reveal-stagger.is-visible > * { opacity: 1; transform: none; }
+.reveal-stagger > :nth-child(2) { transition-delay: 90ms; }
+.reveal-stagger > :nth-child(3) { transition-delay: 0.18s; }
+.reveal-stagger > :nth-child(4) { transition-delay: 0.27s; }
+.reveal-stagger > :nth-child(5) { transition-delay: 0.36s; }
+.reveal-stagger > :nth-child(6) { transition-delay: 0.45s; }
+
+/* Word-by-word blur reveal: <Heading> renders [data-words] > [data-word] */
+[data-word] { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(0.35em); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-stagger > * { opacity: 1; transform: none; transition: none; }
+  [data-word] { opacity: 1; filter: none; transform: none; }
+}
+
+/* ============================================================
+   5. STICKY NAV  (states set by scripts/nav.js)
+   data-state: top | dark | light   -> bar shape + glass
+   data-tone : onDark | onLight     -> text / logo / CTA colours
+   ============================================================ */
+.site-nav { --nav-text: rgb(255 255 255 / 0.7); --nav-text-hover: #fff; --nav-logo-color: #fff; --nav-logo-opacity: 0.95;
+            --nav-cta-bg: #fff; --nav-cta-fg: #282828; --nav-cta-bg-hover: rgb(255 255 255 / 0.9); }
+.site-nav[data-tone="onLight"] { --nav-text: rgb(40 40 40 / 0.7); --nav-text-hover: #282828; --nav-logo-color: #282828; --nav-logo-opacity: 0.88;
+            --nav-cta-bg: #282828; --nav-cta-fg: #fff; --nav-cta-bg-hover: #000; }
+.nav-text { color: var(--nav-text); transition: color 0.4s ease; }
+.nav-text:hover { color: var(--nav-text-hover); }
+.nav-logo { color: var(--nav-logo-color); opacity: var(--nav-logo-opacity); transition: color 0.4s ease, opacity 0.4s ease; }
+.nav-logo-text { font-family: "FEMORALIS", sans-serif; font-size: 22px; line-height: 1; letter-spacing: 0.04em; }
+.nav-cta { background: var(--nav-cta-bg); color: var(--nav-cta-fg); transition: background-color 0.4s ease, color 0.4s ease, transform 0.15s ease; }
+.nav-cta:hover { background: var(--nav-cta-bg-hover); }
+
+.nav-bar {
+  max-width: 72rem; margin: 0 auto; padding: 28px 24px;
+  border: 1px solid transparent; border-radius: 32px;
+  background-color: rgb(255 255 255 / 0);
+  -webkit-backdrop-filter: blur(0px) saturate(1); backdrop-filter: blur(0px) saturate(1);
+  box-shadow: 0 0 0 rgb(40 40 40 / 0);
+  transition: max-width 0.6s var(--ease-out-soft), margin 0.6s var(--ease-out-soft), padding 0.6s var(--ease-out-soft),
+              background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease,
+              -webkit-backdrop-filter 0.45s ease, backdrop-filter 0.45s ease;
+}
+/* NOTE: entrance animation lives on the bar, never on an ancestor: an animated/opacity ancestor becomes a
+   "backdrop root" and silently disables backdrop-filter on its children. */
+@media (prefers-reduced-motion: no-preference) { .nav-bar { animation: fade 0.8s ease-out 0.35s backwards; } }
+.nav-bar:not([data-state="top"]) { max-width: 64rem; margin: 12px 12px 0; padding: 12px 20px; }
+@media (min-width: 640px) { .nav-bar:not([data-state="top"]) { padding-inline: 28px; } }
+@media (min-width: 768px) { .nav-bar:not([data-state="top"]) { margin-inline: auto; } }
+.nav-bar[data-state="dark"] {  /* over a dark section: transparent frosted glass */
+  background-color: transparent; border-color: rgb(255 255 255 / 0.18);
+  box-shadow: 0 8px 32px rgb(8 16 32 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+}
+.nav-bar[data-state="light"] {  /* over light content: white glass */
+  background-color: rgb(255 255 255 / 0.4); border-color: rgb(0 0 0 / 0.06);
+  box-shadow: 0 12px 32px rgb(40 40 40 / 0.12);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+}
+@media (prefers-reduced-motion: reduce) { .nav-bar, .nav-text, .nav-logo, .nav-cta { transition: none; } }
+
+/* Long-form reading styles for article/post bodies: <div class="prose-article"> ...plain HTML... </div> */
+.prose-article { font-size: 17px; line-height: 1.75; color: rgb(40 40 40 / 0.82); }
+.prose-article > * + *, .prose-article section > * + * { margin-top: 1.4em; }
+.prose-article > * + section { margin-top: 2.8em; }
+.prose-article h2 { margin-top: 0; font-size: 28px; line-height: 1.2; font-weight: 300; letter-spacing: -0.02em; color: var(--color-ink); scroll-margin-top: 7rem; }
+.prose-article > h2 { margin-top: 2.6em; }
+.prose-article h3 { margin-top: 2em; }
+.prose-article section > h3 { margin-top: 2em; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--color-ink); }
+.prose-article a:not([class]) { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(40 40 40 / 0.3); transition: text-decoration-color 0.2s; }
+.prose-article a:not([class]):hover { text-decoration-color: currentColor; }
+.prose-article ul, .prose-article ol { padding-left: 1.4em; }
+.prose-article ul { list-style: disc; } .prose-article ol { list-style: decimal; }
+.prose-article li + li { margin-top: 0.5em; }
+.prose-article blockquote { border-left: 2px solid var(--color-ink); padding-left: 1.4em; font-size: 22px; line-height: 1.45; font-weight: 300; letter-spacing: -0.01em; color: var(--color-ink); }
+.prose-article figure img { width: 100%; border-radius: 24px; }
+.prose-article figcaption { margin-top: 0.8em; font-size: 13px; color: var(--color-eyebrow); }
+.prose-article strong { font-weight: 600; color: var(--color-ink); }
+.prose-article img { width: 100%; border-radius: 24px; }
+.prose-article hr { border: 0; border-top: 1px solid var(--color-hairline); margin-block: 2.6em; }
+.prose-article h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--color-ink); }
+
+/* Organic colour-blob orb (floating button visual): soft blurred blobs drifting at different speeds inside a circle. */
+.fab-orb { position: relative; display: block; overflow: hidden; isolation: isolate; background: #3b6fd8;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3), 0 0 14px rgb(80 153 245 / 0.4); }
+.fab-orb i { position: absolute; width: 75%; height: 75%; border-radius: 50%; filter: blur(7px); will-change: transform; }
+.fab-orb i:nth-child(1) { left: -10%; top: -5%;  background: #8be3ff; animation: orb-a 7s ease-in-out infinite; }
+.fab-orb i:nth-child(2) { right: -15%; top: 20%; background: #ff9fd0; animation: orb-b 9s ease-in-out infinite; }
+.fab-orb i:nth-child(3) { left: 15%; bottom: -25%; background: #b7a4ff; animation: orb-c 11s ease-in-out infinite; }
+@keyframes orb-a { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(55%,25%) scale(1.15); } 66% { transform: translate(20%,65%) scale(0.9); } }
+@keyframes orb-b { 0%,100% { transform: translate(0,0) scale(1); } 40% { transform: translate(-60%,-20%) scale(1.2); } 75% { transform: translate(-25%,45%) scale(0.85); } }
+@keyframes orb-c { 0%,100% { transform: translate(0,0) scale(1); } 30% { transform: translate(-30%,-55%) scale(1.1); } 60% { transform: translate(45%,-35%) scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .fab-orb i { animation: none; } }

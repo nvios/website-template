@@ -1,0 +1,25 @@
+---
+// Dark full-width band with particles: badge, headline, text, CTAs. Use for key statements.
+import Button from "../ui/Button.astro";
+import Heading from "../ui/Heading.astro";
+import ParticleField from "../ui/ParticleField.astro";
+interface Props { badge?: string; title: string; text?: string; primary?: { label: string; href: string }; secondary?: { label: string; href: string } }
+const { badge, title, text, primary, secondary } = Astro.props;
+---
+<section class="relative overflow-hidden" data-crossfade>
+  <!-- Fixed full-viewport layers, faded in by scripts/crossfade.js as the section scrolls into view -->
+  <div class="pointer-events-none fixed inset-0 z-[1] bg-surface opacity-0" data-cf="light"></div>
+  <div class="pointer-events-none fixed inset-0 z-[1] bg-deep opacity-0" data-cf="dark" data-nav-dark="false"></div>
+  <div class="pointer-events-none fixed inset-0 z-[1] bg-[radial-gradient(85%_65%_at_50%_38%,rgba(64,112,184,0.16),transparent_68%),radial-gradient(120%_90%_at_50%_115%,rgba(5,12,24,0.55),transparent_60%)] opacity-0" data-cf="glow"></div>
+  <div class="pointer-events-none fixed inset-0 z-[1] opacity-0" data-cf="particles" style="display:none"><ParticleField class="absolute inset-0" /></div>
+  <div class="relative z-[2] mx-auto flex min-h-[80svh] w-full max-w-4xl flex-col items-center justify-center px-6 py-28 text-center">
+    {badge && <span class="inline-flex items-center rounded-full bg-white/[0.08] px-4 py-2 text-[12px] font-medium uppercase tracking-[0.14em] text-white/90">{badge}</span>}
+    <Heading as="h2" class="mt-7 text-[40px] font-light leading-[1.08] tracking-[-0.025em] text-white sm:text-6xl">{title}</Heading>
+    {text && <p class="mt-6 max-w-lg text-[14px] leading-relaxed tracking-[0.01em] text-white/80 sm:text-[15px]">{text}</p>}
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      {primary && <Button href={primary.href} variant="light" arrow>{primary.label}</Button>}
+      {secondary && <Button href={secondary.href} variant="ghost-light">{secondary.label}</Button>}
+    </div>
+  </div>
+</section>
+<script>import "../../scripts/crossfade.js";</script>

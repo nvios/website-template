@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Eyebrow from "../../components/ui/Eyebrow.astro";
+import ArticleCard from "../../components/ui/ArticleCard.astro";
+import CtaBand from "../../components/sections/CtaBand.astro";
+
+const all = (await getCollection("articles", (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const minutes = (body = "") => Math.max(1, Math.round(body.split(/\s+/).length / 220));
+---
+<Base title="Articles" description="Placeholder description for the articles index." nav="light">
+  <main class="mx-auto w-full max-w-6xl px-6 pb-28 pt-32">
+    <div class="reveal">
+      <Eyebrow>Eyebrow · placeholder</Eyebrow>
+      <h1 class="mt-5 text-[44px] font-light leading-none tracking-[-0.03em] sm:text-[56px]">Articles</h1>
+    </div>
+    <div class="reveal reveal-stagger mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      {all.map((a) => (
+        <ArticleCard title={a.data.title} href={`/articles/${a.id}`} category={a.data.category} excerpt={a.data.description}
+          meta={`${fmt(a.data.date)} · ${minutes(a.body)} min read`} image={a.data.image} />
+      ))}
+    </div>
+  </main>
+  <CtaBand slot="footer-top" title="Closing call to action" text="One supporting sentence." primary={{ label: "Primary action", href: "#" }} secondary={{ label: "Secondary action", href: "#" }} />
+</Base>

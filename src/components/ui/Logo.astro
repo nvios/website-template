@@ -1,0 +1,7 @@
+---
+// Text wordmark from config/site.ts.
+import { site } from "../../config/site";
+const { class: extra = "" } = Astro.props;
+const { text, alt } = site.logo;
+---
+<span role="img" aria-label={alt} class={`nav-logo-text ${extra}`}>{text}</span>

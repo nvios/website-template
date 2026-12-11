@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import Accordion from "../components/ui/Accordion.astro";
+import CtaBand from "../components/sections/CtaBand.astro";
+
+// Placeholder data. Replace with real content or an Astro content collection.
+const sections = [
+  { id: "section-1", title: "Section one", n: 4 },
+  { id: "section-2", title: "Section two", n: 3 },
+  { id: "section-3", title: "Section three", n: 3 },
+].map((s) => ({ ...s, items: Array.from({ length: s.n }, (_, i) => ({ q: `Placeholder question ${i + 1}?`, a: "Placeholder answer text." })) }));
+
+// FAQ structured data (rich results)
+const jsonLd = {
+  "@context": "https://schema.org", "@type": "FAQPage",
+  mainEntity: sections.flatMap((s) => s.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } }))),
+};
+---
+<Base title="FAQ" description="Placeholder FAQ description." nav="light">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  <main class="mx-auto w-full max-w-6xl px-6 pb-28 pt-32">
+    <div class="grid gap-16 lg:grid-cols-[280px_1fr]">
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <div class="reveal">
+          <Eyebrow>Eyebrow · placeholder</Eyebrow>
+          <h1 class="mt-5 text-[44px] font-light leading-none tracking-[-0.03em] sm:text-[56px]">FAQs</h1>
+        </div>
+        <nav aria-label="FAQ sections" data-toc class="mt-12 hidden flex-col lg:flex">
+          {sections.map((s) => (
+            <button type="button" class="group flex items-center gap-3 py-2 text-left" data-active="false">
+              <span aria-hidden="true" class="h-px w-0 bg-ink opacity-0 transition-all duration-300 group-data-[active=true]:w-4 group-data-[active=true]:opacity-100"></span>
+              <span class="text-[15px] text-ink-soft transition group-hover:text-ink group-data-[active=true]:font-medium group-data-[active=true]:text-ink">{s.title}</span>
+            </button>
+          ))}
+        </nav>
+      </aside>
+      <div>
+        {sections.map((s) => (
+          <section id={s.id} data-toc-section class="mb-20 scroll-mt-28 last:mb-0">
+            <div class="reveal flex items-baseline gap-4 border-b border-hairline pb-5">
+              <h2 class="text-2xl font-light tracking-[-0.02em]">{s.title}</h2>
+              <Eyebrow>{s.n} questions</Eyebrow>
+            </div>
+            <div class="reveal"><Accordion items={s.items} id={s.id} /></div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </main>
+  <CtaBand
+    slot="footer-top"
+    title="Closing call to action"
+    text="One supporting sentence."
+    primary={{ label: "Primary action", href: "#" }}
+    secondary={{ label: "Secondary action", href: "#" }}
+  />
+  <script>import "../scripts/toc.js";</script>
+</Base>

@@ -1,0 +1,20 @@
+---
+// Two-column FAQ teaser: heading left, accordion right.
+import Heading from "../ui/Heading.astro";
+import Button from "../ui/Button.astro";
+import Accordion from "../ui/Accordion.astro";
+interface Props { title: string; lead?: string; items: { q: string; a: string }[]; more?: { label: string; href: string } }
+const { title, lead, items, more } = Astro.props;
+---
+<section id="questions" class="scroll-mt-24 bg-white">
+  <div class="mx-auto w-full max-w-6xl px-6 py-28">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+      <div class="reveal">
+        <Heading as="h2" class="text-4xl font-light tracking-[-0.025em] sm:text-5xl">{title}</Heading>
+        {lead && <p class="mt-5 max-w-sm text-[15px] leading-relaxed text-ink-soft">{lead}</p>}
+        {more && <Button href={more.href} variant="ink" class="mt-8" arrow>{more.label}</Button>}
+      </div>
+      <div class="reveal border-t border-hairline"><Accordion items={items} id="home-faq" /></div>
+    </div>
+  </div>
+</section>

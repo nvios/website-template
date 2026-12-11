@@ -1,0 +1,42 @@
+---
+// Page shell: <head> (SEO), global CSS, reveal script, optional nav/footer/fab.
+import "../styles/global.css";
+import { site } from "../config/site";
+import Nav from "../components/Nav.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import Fab from "../components/Fab.astro";
+
+interface Props {
+  title: string; description?: string; noindex?: boolean;
+  nav?: false | "dark" | "light";  // false hides the nav; "dark"/"light" = text colour at the top of the page
+  footer?: boolean; fab?: boolean; scrollTopLogo?: boolean;
+}
+const { title, description = site.description, noindex = false, nav = "dark", footer = true, fab = true, scrollTopLogo = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/rounded-400.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    {nav && <Nav scheme={nav} scrollTopLogo={scrollTopLogo} />}
+    <slot />
+    {footer && <SiteFooter><slot name="footer-top" /></SiteFooter>}
+    {fab && <Fab />}
+    <script>import "../scripts/reveal.js";</script>
+  </body>
+</html>

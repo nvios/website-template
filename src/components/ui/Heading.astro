@@ -1,0 +1,10 @@
+---
+// Heading/paragraph with the word-by-word blur reveal. Text stays in the HTML (SEO / no-JS safe).
+// <Heading as="h2" class="...">Plain text only</Heading>
+interface Props { as?: "h1" | "h2" | "h3" | "p"; class?: string }
+const { as: Tag = "h2", class: extra = "" } = Astro.props;
+const text = (await Astro.slots.render("default")).replace(/<[^>]+>/g, "").trim();
+const words = text.split(/\s+/);
+---
+<Tag class={extra} data-words>{words.map((w) => <><span data-word>{w}</span>{" "}</>)}</Tag>
+<script>import "../../scripts/reveal.js";</script>

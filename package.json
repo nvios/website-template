@@ -1,0 +1,16 @@
+{
+  "name": "prototype-template",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "new:article": "node scripts/new-article.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.0.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

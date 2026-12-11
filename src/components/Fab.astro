@@ -1,0 +1,17 @@
+---
+// Floating button, bottom right; label expands on hover. Configure in config/site.ts (fab).
+// Without fab.icon it shows a drifting colour-blob orb (set icon to an image path to replace it).
+import { site } from "../config/site";
+const fab = site.fab;
+---
+{fab && (
+  <a href={fab.href} aria-label={fab.label}
+     class="group fixed bottom-5 right-5 z-50 flex items-center overflow-hidden rounded-full bg-navy/90 shadow-[0_12px_32px_rgba(16,23,36,0.3)] backdrop-blur-md transition-all duration-300 hover:bg-navy active:scale-[0.96]">
+    {fab.icon
+      ? <img alt="" class="size-12 rounded-full p-1.5" width="128" height="128" src={fab.icon} />
+      : <span aria-hidden="true" class="fab-orb m-1.5 size-9 shrink-0 rounded-full"><i></i><i></i><i></i>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="absolute inset-0 m-auto size-[18px] text-white drop-shadow-[0_1px_2px_rgba(16,23,36,0.35)]"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg>
+        </span>}
+    <span class="max-w-0 whitespace-nowrap text-[13px] font-medium text-white opacity-0 transition-all duration-300 group-hover:max-w-[180px] group-hover:pl-1 group-hover:pr-5 group-hover:opacity-100">{fab.label}</span>
+  </a>
+)}

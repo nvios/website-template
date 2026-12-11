@@ -1,0 +1,41 @@
+---
+// Footer on a deep background: rounded surface panel. Content from config/site.ts.
+import { site } from "../config/site";
+import Logo from "./ui/Logo.astro";
+const { blurb, columns, legal, legalLinks } = site.footer;
+---
+<footer class="bg-deep" data-footer>
+  <slot />
+  <div class="px-3 pb-3 sm:px-4 sm:pb-4" data-footer-panel>
+    <div class="reveal rounded-[28px] bg-surface px-8 py-12 text-ink sm:px-12">
+      <div class="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
+        <div>
+          <Logo class="opacity-90 text-ink" />
+          <p class="mt-5 max-w-sm text-[14px] leading-relaxed text-ink-soft">{blurb}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-8">
+          {columns.map((c) => (
+            <nav aria-label={c.title}>
+              <p class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-eyebrow">{c.title}</p>
+              <ul class="mt-4 space-y-3">
+                {c.links.map((l) => <li><a href={l.href} class="text-[13px] text-ink-soft transition hover:text-ink">{l.label}</a></li>)}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      </div>
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-6">
+        <p class="font-mono text-[11px] text-eyebrow">{legal}</p>
+        <ul class="flex gap-6">{legalLinks.map((l) => <li><a href={l.href} class="font-mono text-[11px] text-eyebrow transition hover:text-ink">{l.label}</a></li>)}</ul>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+  // Publish the footer panel height so the closing CTA can fill the viewport above it (see CtaBand).
+  const panel = document.querySelector("[data-footer-panel]");
+  if (panel) {
+    const set = () => document.documentElement.style.setProperty("--footer-h", panel.offsetHeight + "px");
+    new ResizeObserver(set).observe(panel); set();
+  }
+</script>

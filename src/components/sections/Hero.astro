@@ -1,0 +1,47 @@
+---
+// Full-bleed rounded hero panel with media, overlay, particles, headline, CTAs and a stat strip.
+// Slot "media": replace the default gradient with an <img class="absolute inset-0 h-full w-full object-cover ...">.
+import Button from "../ui/Button.astro";
+import ParticleField from "../ui/ParticleField.astro";
+interface Props {
+  title: string; lead?: string;
+  primary?: { label: string; href: string }; secondary?: { label: string; href: string };
+  stats?: { title: string; text: string }[];
+}
+const { title, lead, primary, secondary, stats = [] } = Astro.props;
+---
+<section class="p-3 sm:p-4" data-nav-dark="true">
+  <div class="relative flex min-h-[calc(100svh-1.5rem)] sm:min-h-[calc(100svh-2rem)] flex-col overflow-hidden rounded-[28px] bg-navy">
+    <slot name="media">
+      <div class="absolute inset-0 bg-linear-to-br from-[#1b3558] via-[#4a6a96] to-[#a9bcd9] motion-safe:animate-hero-zoom"></div>
+    </slot>
+    <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-navy/90 via-navy/40 to-transparent"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-linear-to-t from-navy/85 to-transparent"></div>
+    <ParticleField density={1 / 150} max={7500} min={4000}
+      class="absolute inset-y-0 left-0 hidden w-[45%] [mask-image:linear-gradient(to_right,black_60%,transparent_100%)] lg:block" />
+
+    <div class="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pb-24 pt-44 sm:px-8 sm:pt-48">
+      <div class="max-w-2xl">
+        <h1 class="text-[57px] font-light leading-[1.05] tracking-[-0.03em] text-white motion-safe:animate-rise sm:text-[83px] lg:text-[5.8vw]">{title}</h1>
+        {lead && <p class="mt-4 max-w-lg text-[17px] leading-relaxed tracking-[0.01em] text-white motion-safe:animate-rise [animation-delay:120ms] lg:max-w-[32vw] lg:text-[1.2vw]">{lead}</p>}
+        <div class="mt-10 flex flex-wrap items-center gap-2 motion-safe:animate-rise [animation-delay:240ms]">
+          {primary && <Button href={primary.href} variant="light" arrow>{primary.label}</Button>}
+          {secondary && <Button href={secondary.href} variant="ghost-light">{secondary.label}</Button>}
+        </div>
+      </div>
+    </div>
+
+    {stats.length > 0 && (
+      <div class="relative mx-auto w-full max-w-6xl px-6 pb-14 sm:px-8">
+        <div class="flex flex-col gap-6 motion-safe:animate-rise [animation-delay:420ms] sm:flex-row sm:gap-0 sm:divide-x sm:divide-white/25">
+          {stats.map((s, i) => (
+            <div class={i === 0 ? "sm:pr-8" : "sm:px-8"}>
+              <p class="text-[16px] font-medium text-white lg:text-[1.1vw]">{s.title}</p>
+              <p class="mt-0.5 text-[14px] text-white/55 lg:text-[0.95vw]">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>

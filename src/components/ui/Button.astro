@@ -1,0 +1,30 @@
+---
+// <Button href="/x" variant="accent" size="md" arrow>Label</Button>
+interface Props {
+  href?: string;
+  variant?: "ink" | "light" | "accent" | "ghost-light" | "ghost-ink" | "glass";
+  size?: "sm" | "md" | "lg";
+  arrow?: boolean;
+  class?: string;
+  type?: "button" | "submit";
+  [key: string]: unknown;
+}
+const { href, variant = "ink", size = "md", arrow = false, class: extra = "", type = "button", ...rest } = Astro.props;
+
+const variants = {
+  ink: "bg-ink text-white hover:bg-black",
+  light: "bg-white text-ink hover:bg-white/90",
+  accent: "bg-accent text-white hover:bg-accent-pressed",
+  "ghost-light": "text-white hover:text-white/75",
+  "ghost-ink": "text-ink hover:text-ink/70",
+  glass: "border border-white/25 bg-white/10 text-white/90 backdrop-blur-md hover:bg-white/20",
+};
+const sizes = { sm: "min-h-9 px-4.5 text-[13px]", md: "min-h-12 px-7 text-[15px]", lg: "min-h-14 px-8 text-[15px]" };
+const ghost = variant.startsWith("ghost");
+const cls = `group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 ${variants[variant]} ${sizes[size]} ${ghost ? "!px-4" : ""} ${extra}`;
+const Tag = href ? "a" : "button";
+---
+<Tag href={href} type={href ? undefined : type} class={cls} {...rest}>
+  <slot />
+  {arrow && <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none">→</span>}
+</Tag>

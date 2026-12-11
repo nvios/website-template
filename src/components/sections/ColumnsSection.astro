@@ -1,0 +1,22 @@
+---
+// Left-aligned heading + 3-column text grid with hairline dividers.
+import Eyebrow from "../ui/Eyebrow.astro";
+import Heading from "../ui/Heading.astro";
+interface Props { eyebrow?: string; title: string; lead?: string; items: { title: string; text: string }[] }
+const { eyebrow, title, lead, items } = Astro.props;
+---
+<section class="mx-auto w-full max-w-6xl px-6 py-28">
+  <div class="reveal">
+    {eyebrow && <p class="text-[13px] text-ink-soft">{eyebrow}</p>}
+    <Heading as="h2" class="mt-4 text-4xl font-light tracking-[-0.025em] sm:text-5xl">{title}</Heading>
+    {lead && <Heading as="p" class="mt-5 max-w-md text-[15px] leading-relaxed text-ink-soft">{lead}</Heading>}
+  </div>
+  <div class="reveal reveal-stagger mt-20 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+    {items.map((it, i) => (
+      <div class={i % 3 !== 0 ? "lg:border-l lg:border-hairline lg:pl-8" : ""}>
+        <h3 class="text-[16px] font-medium tracking-[-0.01em]">{it.title}</h3>
+        <p class="mt-2 text-[14px] leading-relaxed text-ink-soft">{it.text}</p>
+      </div>
+    ))}
+  </div>
+</section>

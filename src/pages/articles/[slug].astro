@@ -1,0 +1,99 @@
+---
+// One page per markdown file in src/content/articles. Edit the markdown, not this file.
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Eyebrow from "../../components/ui/Eyebrow.astro";
+import Button from "../../components/ui/Button.astro";
+import RelatedPosts from "../../components/sections/RelatedPosts.astro";
+import CtaBand from "../../components/sections/CtaBand.astro";
+
+export async function getStaticPaths() {
+  const all = (await getCollection("articles", (a) => !a.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+const { entry, all } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+
+const fmt = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const minutes = (body = "") => Math.max(1, Math.round(body.split(/\s+/).length / 220));
+const meta = (a: typeof entry) => `${fmt(a.data.date)} · ${minutes(a.body)} min read`;
+
+// Related: explicit slugs, else same category first, then newest.
+const others = all.filter((a) => a.id !== entry.id);
+const related = (data.related
+  ? data.related.map((s) => others.find((a) => a.id === s)).filter(Boolean)
+  : [...others.filter((a) => a.data.category === data.category), ...others.filter((a) => a.data.category !== data.category)]
+).slice(0, 3).map((a) => ({ title: a!.data.title, href: `/articles/${a!.id}`, category: a!.data.category, excerpt: a!.data.description, meta: meta(a!), image: a!.data.image }));
+
+const jsonLd = {
+  "@context": "https://schema.org", "@type": "Article", headline: data.title, description: data.description,
+  image: data.image, datePublished: data.date.toISOString(), author: { "@type": "Person", name: data.author.name },
+};
+---
+<Base title={data.title} description={data.description} nav="light">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} slot="head" />
+  <main class="pb-24 pt-32">
+    <article>
+      <header class="mx-auto w-full max-w-4xl px-6 text-center">
+        <div class="reveal">
+          <a href="/articles" class="inline-block"><Eyebrow>{data.category}</Eyebrow></a>
+          <h1 class="mt-5 text-[40px] font-light leading-[1.08] tracking-[-0.03em] sm:text-[56px]">{data.title}</h1>
+          <p class="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed text-ink-soft">{data.description}</p>
+          <div class="mt-8 flex items-center justify-center gap-3 text-[14px] text-ink-soft">
+            <img alt="" src={data.author.avatar ?? "/placeholder.svg"} width="40" height="40" class="size-10 rounded-full object-cover" />
+            <p class="text-left"><span class="block font-medium text-ink">{data.author.name}</span>
+              <time datetime={data.date.toISOString()}>{fmt(data.date)}</time> · {minutes(entry.body)} min read</p>
+          </div>
+        </div>
+      </header>
+
+      <figure class="reveal mx-auto mt-14 w-full max-w-6xl px-3 sm:px-6">
+        <img alt={data.imageAlt} src={data.image} width="2000" height="1000" class="aspect-[2/1] w-full rounded-[28px] object-cover" />
+        {data.imageCaption && <figcaption class="mt-3 text-center text-[13px] text-eyebrow">{data.imageCaption}</figcaption>}
+      </figure>
+
+      <div class={`mx-auto mt-20 grid w-full gap-16 px-6 ${toc.length ? "max-w-6xl lg:grid-cols-[220px_minmax(0,680px)] lg:justify-center" : "max-w-[728px]"}`}>
+        {toc.length > 0 && (
+          <aside class="hidden lg:block">
+            <div class="sticky top-28">
+              <Eyebrow>On this page</Eyebrow>
+              <nav aria-label="Article sections" data-toc class="mt-5 flex flex-col">
+                {toc.map((h) => (
+                  <button type="button" data-target={h.slug} class="group flex items-center gap-3 py-2 text-left" data-active="false">
+                    <span aria-hidden="true" class="h-px w-0 bg-ink opacity-0 transition-all duration-300 group-data-[active=true]:w-4 group-data-[active=true]:opacity-100"></span>
+                    <span class="text-[14px] text-ink-soft transition group-hover:text-ink group-data-[active=true]:font-medium group-data-[active=true]:text-ink">{h.text}</span>
+                  </button>
+                ))}
+              </nav>
+            </div>
+          </aside>
+        )}
+
+        <div>
+          <div class="prose-article"><Content /></div>
+
+          {data.cta && (
+            <aside class="mt-14 rounded-[24px] bg-surface p-8" aria-label="Call to action">
+              <p class="text-[22px] font-light leading-snug tracking-[-0.01em] text-ink">{data.cta.title}</p>
+              {data.cta.text && <p class="mt-3 text-[15px] leading-relaxed text-ink-soft">{data.cta.text}</p>}
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <Button href={data.cta.primary.href} variant="ink" arrow>{data.cta.primary.label}</Button>
+                {data.cta.secondary && <Button href={data.cta.secondary.href} variant="ghost-ink">{data.cta.secondary.label}</Button>}
+              </div>
+            </aside>
+          )}
+
+          <div class="mt-14 flex items-center gap-4 border-t border-hairline pt-8">
+            <img alt="" src={data.author.avatar ?? "/placeholder.svg"} width="56" height="56" class="size-14 rounded-full object-cover" />
+            <p class="text-[14px] leading-snug text-ink-soft"><span class="block text-[16px] font-medium text-ink">{data.author.name}</span>{data.author.role}</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  {related.length > 0 && <RelatedPosts items={related} />}
+  <CtaBand slot="footer-top" title="Closing call to action" text="One supporting sentence." primary={{ label: "Primary action", href: "#" }} secondary={{ label: "Secondary action", href: "#" }} />
+  <script>import "../../scripts/toc.js";</script>
+</Base>

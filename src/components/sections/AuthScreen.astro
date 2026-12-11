@@ -1,0 +1,32 @@
+---
+// Full-bleed sign-in: background media, glass inputs/buttons. Slot "media" swaps the default gradient.
+import Button from "../ui/Button.astro";
+import { site } from "../../config/site";
+import Logo from "../ui/Logo.astro";
+interface Props { title?: string; accent?: string; text?: string; action?: string; provider?: string }
+const { title = "Welcome to", accent = site.name, text = "Enter your email to sign in or create an account.", action = "#", provider = "Continue with provider" } = Astro.props;
+---
+<div class="relative min-h-svh overflow-hidden bg-navy text-white">
+  <slot name="media">
+    <div class="absolute inset-0 bg-linear-to-br from-[#1b3558] via-[#34517c] to-[#6f8db8]"></div>
+  </slot>
+  <div class="absolute inset-0 bg-navy/55"></div>
+  <div class="absolute inset-0 bg-linear-to-b from-[#0b1626]/45 via-transparent to-[#0b1626]/60"></div>
+  <div class="relative z-10 flex min-h-svh flex-col px-6 py-8 sm:px-10">
+    <a href="/" aria-label={`${site.name} home`} class="w-fit">
+      <Logo class="opacity-95" />
+    </a>
+    <main class="flex w-full flex-1 flex-col items-center justify-center py-12 text-center">
+      <h1 class="text-5xl font-light leading-[1.06] tracking-[-0.03em] sm:text-6xl lg:text-7xl">{title}<br /><span class="text-white/75">{accent}</span></h1>
+      <div class="mt-9 w-full max-w-sm">
+        <p class="text-[15px] text-white/85">{text}</p>
+        <form class="mt-7 flex flex-col gap-3" action={action} method="post">
+          <input aria-label="Email address" autocomplete="email" inputmode="email" type="email" required placeholder="you@example.com"
+                 class="h-14 w-full rounded-[14px] border border-white/25 bg-white/15 px-5 text-center text-[16px] text-white outline-none backdrop-blur-md transition placeholder:text-white/50 focus:border-white/60 focus:ring-1 focus:ring-white/40" />
+          <Button type="submit" variant="light" size="lg" class="w-full">Continue</Button>
+        </form>
+        <Button variant="glass" class="mt-4 w-full">{provider}</Button>
+      </div>
+    </main>
+  </div>
+</div>

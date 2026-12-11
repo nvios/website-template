@@ -1,0 +1,5 @@
+---
+// Small mono label above headings.
+const { class: extra = "" } = Astro.props;
+---
+<p class={`text-balance font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-eyebrow ${extra}`}><slot /></p>

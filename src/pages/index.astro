@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/sections/Hero.astro";
+import StatementBand from "../components/sections/StatementBand.astro";
+import FeatureGrid from "../components/sections/FeatureGrid.astro";
+import PanelSection from "../components/sections/PanelSection.astro";
+import ColumnsSection from "../components/sections/ColumnsSection.astro";
+import FaqSection from "../components/sections/FaqSection.astro";
+import CtaBand from "../components/sections/CtaBand.astro";
+
+// Placeholder content: replace per project.
+const features = Array.from({ length: 4 }, (_, i) => ({ title: `Feature ${i + 1}`, text: "Short supporting text for this feature goes here." }));
+const columns = Array.from({ length: 6 }, (_, i) => ({ title: `Point ${i + 1}`, text: "Placeholder description for this point. Replace with real content." }));
+const faqs = Array.from({ length: 4 }, (_, i) => ({ q: `Placeholder question ${i + 1}?`, a: "Placeholder answer text." }));
+---
+<Base title="Product" nav="dark" scrollTopLogo>
+  <Hero
+    title="Headline goes here"
+    lead="Supporting sentence that explains the product in one line."
+    primary={{ label: "Primary action", href: "#" }}
+    secondary={{ label: "Secondary action", href: "#" }}
+    stats={[
+      { title: "Stat one", text: "Short description" },
+      { title: "Stat two", text: "Short description" },
+      { title: "Stat three", text: "Short description" },
+    ]}
+  />
+  <main>
+    <StatementBand badge="Badge" title="A bold statement about the product" text="Supporting text for the statement. Keep it to two lines."
+      primary={{ label: "Primary action", href: "#" }} secondary={{ label: "Secondary action", href: "#" }} />
+    <FeatureGrid id="features" title="Section title goes here" lead="Short intro sentence for this section." items={features} />
+    <PanelSection title="Panel section title" lead="Light panel with a particle background.">
+      <div class="grid gap-5 sm:grid-cols-3">
+        {[1, 2, 3].map((n) => (
+          <div class="rounded-[24px] bg-white/70 p-8 backdrop-blur-sm">
+            <p class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-eyebrow">Label {n}</p>
+            <p class="mt-4 text-4xl font-light tracking-[-0.025em]">00</p>
+            <p class="mt-2 text-[14px] text-ink-soft">Short caption</p>
+          </div>
+        ))}
+      </div>
+    </PanelSection>
+    <ColumnsSection eyebrow="Eyebrow" title="Left-aligned section title" lead="Short intro sentence." items={columns} />
+    <FaqSection title="Frequently asked questions" lead="Short intro sentence." items={faqs} more={{ label: "See all questions", href: "/faq" }} />
+  </main>
+  <CtaBand slot="footer-top" title="Closing call to action" text="One supporting sentence." primary={{ label: "Primary action", href: "#" }} secondary={{ label: "Secondary action", href: "#" }} />
+</Base>

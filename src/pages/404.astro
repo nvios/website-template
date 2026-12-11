@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import Eyebrow from "../components/ui/Eyebrow.astro";
+import Button from "../components/ui/Button.astro";
+import ParticleField from "../components/ui/ParticleField.astro";
+---
+<Base title="Page not found" nav="dark" noindex>
+  <main class="relative flex min-h-[calc(100svh-var(--footer-h,0px))] flex-col justify-center overflow-hidden bg-deep" data-nav-dark="true">
+    <ParticleField density={1 / 150} max={7500} min={4000} class="absolute inset-0" />
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(85%_65%_at_50%_38%,rgba(64,112,184,0.16),transparent_68%)]"></div>
+    <div class="relative mx-auto flex w-full max-w-3xl flex-col items-center px-6 py-32 text-center">
+      <Eyebrow class="!text-white/55 motion-safe:animate-rise">Error · 404</Eyebrow>
+      <h1 class="mt-6 text-5xl font-light leading-[1.06] tracking-[-0.03em] text-white motion-safe:animate-rise [animation-delay:120ms] sm:text-6xl">Something went<br />wrong.</h1>
+      <p class="mt-6 max-w-md text-[15px] leading-relaxed text-white/75 motion-safe:animate-rise [animation-delay:240ms]">Short explanation of the problem and what to do next.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3 motion-safe:animate-rise [animation-delay:360ms]">
+        <Button href="/" variant="light" arrow>Back home</Button>
+        <Button href="/faq" variant="ghost-light">Read the FAQ</Button>
+      </div>
+    </div>
+  </main>
+</Base>

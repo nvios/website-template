@@ -1,0 +1,10 @@
+---
+// Ambient starfield. Place inside a `relative` parent; style/position/mask via class.
+//   <ParticleField class="absolute inset-0" />                       dark ground (additive white)
+//   <ParticleField ground="light" density={1/150} max={7500} min={4000} class="absolute inset-0" />
+interface Props { ground?: "dark" | "light"; density?: number; max?: number; min?: number; class?: string }
+const { ground = "dark", density, max, min, class: extra = "" } = Astro.props;
+---
+<div aria-hidden="true" class={`pointer-events-none ${extra}`} data-particles data-ground={ground}
+     data-density={density} data-max={max} data-min={min}></div>
+<script>import "../../scripts/particles.js";</script>

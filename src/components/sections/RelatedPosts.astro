@@ -1,0 +1,15 @@
+---
+// "Keep reading" grid of ArticleCards.
+import Heading from "../ui/Heading.astro";
+import ArticleCard from "../ui/ArticleCard.astro";
+interface Props { title?: string; items: { title: string; href: string; category?: string; excerpt?: string; meta?: string; image?: string }[] }
+const { title = "Related articles", items } = Astro.props;
+---
+<section class="bg-white" aria-labelledby="related-title">
+  <div class="mx-auto w-full max-w-6xl px-6 py-24">
+    <Heading as="h2" class="reveal text-3xl font-light tracking-[-0.025em] sm:text-4xl" id="related-title">{title}</Heading>
+    <div class="reveal reveal-stagger mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((it) => <ArticleCard {...it} />)}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+// <Accordion items={[{ q, a }]} />   Behaviour: scripts/accordion.js (CSS grid-rows animation)
+interface Props { items: { q: string; a: string }[]; id?: string }
+const { items, id = "acc" } = Astro.props;
+---
+<div>
+  {items.map((it, i) => (
+    <div class="group/item border-b border-hairline" data-accordion-item data-open="false">
+      <h3>
+        <button type="button" aria-expanded="false" aria-controls={`${id}-${i}`} id={`${id}-btn-${i}`}
+                class="flex w-full items-center justify-between gap-6 py-6 text-left">
+          <span class="text-[15px] font-medium tracking-[-0.01em]">{it.q}</span>
+          <span aria-hidden="true" class="shrink-0 text-[20px] text-ink/40 transition-transform duration-300 group-data-[open=true]/item:rotate-45">+</span>
+        </button>
+      </h3>
+      <div id={`${id}-${i}`} role="region" aria-labelledby={`${id}-btn-${i}`} data-panel
+           class="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out group-data-[open=true]/item:grid-rows-[1fr]">
+        <div class="overflow-hidden"><p class="max-w-2xl pb-6 text-[15px] leading-relaxed text-ink-soft">{it.a}</p></div>
+      </div>
+    </div>
+  ))}
+</div>
+<script>import "../../scripts/accordion.js";</script>

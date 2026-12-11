@@ -1,0 +1,43 @@
+---
+// Sticky nav, 3 visual states (logic: scripts/nav.js, styles: styles/global.css §5):
+//   top -> full width, transparent | dark -> frosted glass pill, white text | light -> white glass pill, dark text/CTA
+// scheme="dark": light text at the top (use over a dark hero). scheme="light": dark text at the top.
+import { site } from "../config/site";
+import Logo from "./ui/Logo.astro";
+interface Props { scheme?: "dark" | "light"; scrollTopLogo?: boolean }
+const { scheme = "dark", scrollTopLogo = false } = Astro.props;
+const { links, login, cta } = site.nav;
+---
+<div aria-hidden="true" class="pointer-events-none absolute top-0 h-24 w-px" data-nav-sentinel></div>
+<header class="site-nav fixed inset-x-0 top-0 z-50" data-site-nav data-scheme={scheme} data-tone={scheme === "light" ? "onLight" : "onDark"}>
+  <div class="nav-bar grid grid-cols-[auto_1fr] items-center md:grid-cols-[1fr_auto_1fr]" data-nav-bar data-state="top">
+    <nav aria-label="Primary" class="hidden items-center gap-7 text-[13px] font-medium md:flex">
+      {links.map((l) => <a href={l.href} class="nav-text">{l.label}</a>)}
+    </nav>
+
+    {scrollTopLogo
+      ? <button type="button" aria-label="Back to top" class="justify-self-start md:col-start-2 md:justify-self-center" data-scroll-top><Logo class="nav-logo" /></button>
+      : <a href="/" aria-label={`${site.name} home`} class="justify-self-start md:col-start-2 md:justify-self-center"><Logo class="nav-logo" /></a>}
+
+    <div class="col-start-2 flex items-center justify-end gap-3 sm:gap-5 md:col-start-3">
+      <a href={login.href} class="nav-text hidden text-[13px] font-medium sm:block">{login.label}</a>
+      <button type="button" aria-expanded="false" aria-label="Open menu" data-nav-burger
+              class="nav-text -mr-1.5 flex size-10 items-center justify-center rounded-full md:hidden">
+        <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20">
+          <path data-open d="M3 6.5h14 M3 13.5h14" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" />
+          <path data-close hidden d="M5.5 5.5 14.5 14.5 M14.5 5.5 5.5 14.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" />
+        </svg>
+      </button>
+      <a href={cta.href} class="nav-cta inline-flex min-h-9 items-center justify-center whitespace-nowrap rounded-full px-4.5 text-[13px] font-medium active:scale-[0.97]">{cta.label}</a>
+    </div>
+  </div>
+
+  <nav aria-label="Mobile" hidden data-nav-menu
+       class="mx-3 mt-2 rounded-[20px] bg-[#101624]/95 p-6 shadow-[0_12px_32px_rgba(16,23,36,0.18)] backdrop-blur-xl motion-safe:animate-drop md:hidden">
+    <div class="flex flex-col">
+      {links.map((l) => <a href={l.href} class="py-2.5 text-[15px] font-medium text-white/80 transition hover:text-white">{l.label}</a>)}
+      <a href={login.href} class="py-2.5 text-[15px] font-medium text-white/80 transition hover:text-white">{login.label}</a>
+    </div>
+  </nav>
+</header>
+<script>import "../scripts/nav.js";</script>
